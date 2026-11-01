@@ -51,7 +51,7 @@ class Maze:
             for cell in row:
                 # converting cell coordinates to pixel coordinates for drawing
                 px_x = cell.x * self.tile_size + (self.game.PLAY_WIDTH - len(self.cells[0]) * self.tile_size) // 2
-                px_y = cell.y * self.tile_size + (self.game.PLAY_HEIGHT - len(self.cells) * self.tile_size) // 2 + 50
+                px_y = cell.y * self.tile_size + (self.game.PLAY_HEIGHT - len(self.cells) * self.tile_size) // 2 + 30
 
                 if not cell.can_go_north:
                     self.draw_wall(self.cached_surface, px_x, px_y, px_x + self.tile_size, px_y, 2)
@@ -77,20 +77,20 @@ class PlayingState(GameState):
         self.cells = self.maze.cells
 
         # Img loading
-        self.bg = pygame.image.load("assets/bg_game.png").convert_alpha()
-        self.pacman_img = pygame.image.load("assets/sprites/pacman_1.png").convert_alpha()
-        self.hud_bar = pygame.image.load("assets/hud_bar.png").convert_alpha()
-        self.hud_slot = pygame.image.load("assets/hud_slot.png").convert_alpha()
+        self.bg = pygame.image.load("assets/bg_game.png")
+        self.pacman_img = pygame.image.load("assets/sprites/pacman_1.png")
+        self.hud_bar = pygame.image.load("assets/hud_bar.png")
+        self.hud_slot = pygame.image.load("assets/hud_slot.png")
         self.ghost_img = []
-        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_blinky_right_0.png").convert_alpha())
-        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_clyde_left_0.png").convert_alpha())
-        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_inky_right_0.png").convert_alpha())
-        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_pinky_left_0.png").convert_alpha())
+        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_blinky_right_0.png"))
+        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_clyde_left_0.png"))
+        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_inky_right_0.png"))
+        self.ghost_img.append(pygame.image.load("assets/sprites/ghost_pinky_left_0.png"))
         self.widgets = []
-        self.widgets.append(pygame.image.load("assets/sprites/clock.png").convert_alpha())
-        self.widgets.append(pygame.image.load("assets/sprites/heart.png").convert_alpha())
-        self.widgets.append(pygame.image.load("assets/sprites/stage.png").convert_alpha())
-        self.widgets.append(pygame.image.load("assets/sprites/score.png").convert_alpha())
+        self.widgets.append(pygame.image.load("assets/sprites/clock.png"))
+        self.widgets.append(pygame.image.load("assets/sprites/heart.png"))
+        self.widgets.append(pygame.image.load("assets/sprites/stage.png"))
+        self.widgets.append(pygame.image.load("assets/sprites/score.png"))
 
         # Pacman in the middle of the maze
         mid_x = len(self.cells[0]) // 2
@@ -147,7 +147,7 @@ class PlayingState(GameState):
         """Takes cell coordinates and convert them to page coordinates."""
         # 1. Calculate the maze offset to center it on the screen
         maze_offset_x = (self.game.PLAY_WIDTH - len(self.cells[0]) * self.tile_size) // 2
-        maze_offset_y = (self.game.PLAY_HEIGHT - len(self.cells) * self.tile_size) // 2 + 50
+        maze_offset_y = (self.game.PLAY_HEIGHT - len(self.cells) * self.tile_size) // 2 + 30
         
         # Quick logic shift if the cell is closed for pacman initial positioning
         target_cell = self.cells[int(grid_y)][int(grid_x)]

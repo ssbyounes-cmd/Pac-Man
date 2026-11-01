@@ -1,28 +1,23 @@
 import pygame
 
 class UIPanel:
-    def __init__(self, game, width, height, x, y, bg_image, text_line):
-        self.game = game
+    def __init__(self, x, y, bg_image):
         self.bg_image = bg_image
-        self.width = width # x position of the panel on the screen, relative to the top-left corner of the window
-        self.height = height # y position of the panel on the screen, relative to the top-left corner of the window
-        self.x = self.width + x # x positioning of the text written on the panel, relative to the panel's top-left corner
-        self.y = self.height + y # y positioning of the text written on the panel, relative to the panel's top-left corner
-        self.text_line = text_line
+        self.x = x # x position of the panel on the screen, relative to the top-left corner of the window
+        self.y = y # y position of the panel on the screen, relative to the top-left corner of the window
+        self.text_line = "" # The text to be displayed on the panel
 
         # Strictly size 16 to maintain MLX hardware equivalency
         self.font = pygame.font.Font(None, 36)
-        
-        self.line_spacing = 20
 
     def draw(self, surface):
-        # 1. Draw the interface background box
-        surface.blit(self.bg_image, (self.width, self.height))
-        
-        # 2. Render the text left-aligned inside the box
+        surface.blit(self.bg_image, (self.x, self.y))
 
-        text_surf = self.font.render(self.text_line, True, (255, 255, 255))
-        
-        # Calculate X and Y relative to the panel's top-left corner
-        
-        surface.blit(text_surf, (self.x, self.y))
+    def draw_text(self, surface, text, x_offset=0, y_offset=0):
+        # 2. Draw the text on the panel
+        self.text_line = text
+        text_surf = self.font.render(text, True, (255, 255, 255))
+        surface.blit(text_surf, (self.x + x_offset, self.y + y_offset))
+
+    def update_text(self, new_text):
+        self.text_line = new_text

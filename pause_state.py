@@ -7,22 +7,18 @@ class PauseState(GameState):
         super().__init__(game)
         
         # 1. Create a black surface the exact size of the play area
-        self.overlay = pygame.Surface((self.game.PLAY_WIDTH, self.game.PLAY_HEIGHT))
-        self.overlay.fill((0, 0, 0))
-        
-        # 2. Set the transparency level (0 is invisible, 255 is pitch black)
-        # 150 gives a perfect "dimmed" look
-        self.overlay.set_alpha(220)
-        
+        self.overlay = pygame.Surface((self.game.PLAY_WIDTH, self.game.PLAY_HEIGHT), pygame.SRCALPHA)
+        self.overlay.fill((0, 0, 0, 220))  # RGBA: Black with 220 alpha for transparency
+                
         # 3. Load panel and the "PAUSED" text image
-        self.panel = pygame.image.load("assets/panel_pause.png").convert_alpha()
-        self.paused_text = pygame.image.load("assets/title_paused.png").convert_alpha()
+        self.panel = pygame.image.load("assets/panel_pause.png")
+        self.paused_text = pygame.image.load("assets/title_paused.png")
         self.panel_x = self.game.PLAY_WIDTH // 2 - self.panel.get_width() // 2
         self.panel_y = self.game.PLAY_HEIGHT // 2 - self.panel.get_height() // 2
 
         # 4. Render the two buttons for "Resume" and "Back to Menu"
-        btn_normal = pygame.image.load("assets/button_normal.png").convert_alpha()
-        btn_hover = pygame.image.load("assets/button_hover.png").convert_alpha()
+        btn_normal = pygame.image.load("assets/button_normal.png")
+        btn_hover = pygame.image.load("assets/button_hover.png")
         self.btn_resume = button(self.panel_x + 110, self.panel_y + 150, btn_normal, btn_hover, "Resume")
         self.btn_menu = button(self.panel_x + 110, self.panel_y + 220, btn_normal, btn_hover, "Main Menu")
 

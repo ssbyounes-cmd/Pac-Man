@@ -35,15 +35,15 @@ class MenuState(GameState):
         center_x = self.game.MENU_WIDTH // 2
         center_y = self.game.MENU_HEIGHT // 2
         # upload the bg & header for the menu
-        self.header_img = pygame.image.load("assets/logo.png").convert_alpha()
+        self.header_img = pygame.image.load("assets/logo.png")
         self.header_x = center_x - self.header_img.get_width() // 2
         self.header_y = center_y - 300
-        self.bg_img = pygame.image.load("assets/bg_menu.png").convert_alpha()
+        self.bg_img = pygame.image.load("assets/bg_menu.png")
 
         # 1. Load the images once
-        btn_normal = pygame.image.load("assets/button_normal.png").convert_alpha()
-        btn_hover = pygame.image.load("assets/button_hover.png").convert_alpha()
-        sparkle_img = pygame.image.load("assets/sparkle.png").convert_alpha()
+        btn_normal = pygame.image.load("assets/button_normal.png")
+        btn_hover = pygame.image.load("assets/button_hover.png")
+        sparkle_img = pygame.image.load("assets/sparkle.png")
 
         self.button_start = button(center_x - 100, center_y - 60, btn_normal, btn_hover, "Start")
         self.button_score = button(center_x - 100, center_y + 0, btn_normal, btn_hover, "Scores")
