@@ -47,7 +47,7 @@ class MenuState(GameState):
 
         self.button_start = button(center_x - 100, center_y - 60, btn_normal, btn_hover, "Start")
         self.button_score = button(center_x - 100, center_y + 0, btn_normal, btn_hover, "Scores")
-        self.buton_instructions = button(center_x - 100, center_y + 60, btn_normal, btn_hover, "Instructions")
+        self.button_instructions = button(center_x - 100, center_y + 60, btn_normal, btn_hover, "Instructions")
         self.button_quit = button(center_x - 100, center_y + 120, btn_normal, btn_hover, "Quit")
 
         # Initialize 100 particles for the background
@@ -61,7 +61,7 @@ class MenuState(GameState):
                 self.game.change_state("PLAYING")
             elif self.button_score.is_clicked(action):
                 self.game.change_state("SCORE")
-            elif self.buton_instructions.is_clicked(action):
+            elif self.button_instructions.is_clicked(action):
                 self.game.change_state("INSTRUCTIONS")
             elif self.button_quit.is_clicked(action):
                 self.game.running = False
@@ -77,6 +77,6 @@ class MenuState(GameState):
             particle.draw(surface)
         self.button_start.draw(surface)
         self.button_score.draw(surface)
-        self.buton_instructions.draw(surface)
+        self.button_instructions.draw(surface)
         self.button_quit.draw(surface)
         surface.blit(self.header_img, (self.header_x, self.header_y))

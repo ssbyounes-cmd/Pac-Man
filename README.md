@@ -53,3 +53,8 @@ The game engine will work with just cell coordinates (len(self.cells[0]), len(se
 + Added several UI elements for all pages (Title, background, HUD bar, panels, small widgets for time, lives, level, and score). 
 
 
+
+26/12/2026 - ychoucho:
++ Added a back button to the instructions and score pages to return to the menu state.
++ Added frightened ghost sprite image plus pacman sprite image in all four directions.
++ Fixed some minor bugs and updated instruction page content (added cheat controls).

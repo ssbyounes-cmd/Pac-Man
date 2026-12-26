@@ -10,6 +10,7 @@ class button:
         self.width = img_normal.get_width()
         self.height = img_normal.get_height()
         self.text = text
+        self.font = pygame.font.Font(None, 36)  # Default font and size
 
     def draw(self, surface: pygame.Surface):
         # Dynamically check mouse position to swap images
@@ -19,8 +20,7 @@ class button:
         current_img = self.img_hover if is_hovered else self.img_normal
         surface.blit(current_img, (self.x, self.y))
 
-        font = pygame.font.Font(None, 36)
-        text_surface = font.render(self.text, True, (0, 0, 0))
+        text_surface = self.font.render(self.text, True, (0, 0, 0))
 
         text_x = self.x + (self.width // 2) - text_surface.get_width() // 2
         text_y = self.y + (self.height // 2) - 10  # Adjusting for text height
@@ -28,8 +28,8 @@ class button:
         surface.blit(text_surface, (text_x, text_y))
 
     def is_clicked(self, action):
-        mouse_x, mouse_y = action.pos
         if action.type == pygame.MOUSEBUTTONDOWN and action.button == 1:
+            mouse_x, mouse_y = action.pos
             if self.x <= mouse_x <= self.x + self.width:
                 if self.y <= mouse_y <= self.y + self.height:
                         return True

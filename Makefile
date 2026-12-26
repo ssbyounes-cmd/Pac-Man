@@ -2,4 +2,4 @@ install:
 	uv sync
 
 run:
-	uv run main.py
+	uv run pac-man.py

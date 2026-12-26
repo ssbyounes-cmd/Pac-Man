@@ -75,10 +75,11 @@ class PlayingState(GameState):
         self.tile_size = 40
         self.maze = Maze(game)
         self.cells = self.maze.cells
+        self.hud_font = pygame.font.Font(None, 36)
 
         # Img loading
         self.bg = pygame.image.load("assets/bg_game.png")
-        self.pacman_img = pygame.image.load("assets/sprites/pacman_1.png")
+        self.pacman_img = pygame.image.load("assets/sprites/pacman_1_right.png")
         self.hud_bar = pygame.image.load("assets/hud_bar.png")
         self.hud_slot = pygame.image.load("assets/hud_slot.png")
         self.ghost_img = []
@@ -126,11 +127,10 @@ class PlayingState(GameState):
             surface.blit(self.ghost_img[n], (ghost.x, ghost.y))
 
         # Draw HUD.
-        hud_font = pygame.font.Font(None, 36)
-        score_text = hud_font.render(f"Score: {self.pacman.score}", True, (255, 255, 255))
-        lives_text = hud_font.render(f"Lives: {self.pacman.lives}", True, (255, 255, 255))
-        level_text = hud_font.render("Level: 1/10", True, (255, 255, 255))
-        time_text = hud_font.render("Time: 90", True, (255, 255, 255))
+        score_text = self.hud_font.render(f"Score: {self.pacman.score}", True, (255, 255, 255))
+        lives_text = self.hud_font.render(f"Lives: {self.pacman.lives}", True, (255, 255, 255))
+        level_text = self.hud_font.render("Level: 1/10", True, (255, 255, 255))
+        time_text = self.hud_font.render("Time: 90", True, (255, 255, 255))
 
         # Drawing the texts on the screen with some spacing
         y_pos = 15
@@ -154,7 +154,7 @@ class PlayingState(GameState):
         is_closed = not (target_cell.can_go_north or target_cell.can_go_south or 
                          target_cell.can_go_east or target_cell.can_go_west)
         if is_closed:
-            grid_x -= 1
+            grid_x -= 1 if grid_x > 0 else 0
             
         # 2. Calculate absolute pixel coordinates
         cell_pixel_x = grid_x * self.tile_size + maze_offset_x
